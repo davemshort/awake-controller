@@ -2,7 +2,13 @@
 
 A lightweight Windows tray companion that adds global keyboard shortcuts and AC/battery automation to Microsoft PowerToys Awake.
 
-Version 0.2 adds a dedicated coffee-and-power app icon, status-badged tray icons, a clearer mode menu, and a redesigned settings window.
+## Download and run
+
+1. Install Microsoft PowerToys and enable **Awake** in PowerToys Settings.
+2. Open the [latest GitHub release](https://github.com/davemshort/awake-controller/releases/latest) and download `AwakeController.exe` from **Assets**. The same executable works on Windows x64 and ARM64.
+3. Move the executable to a folder where you want to keep it, then double-click it. Awake Controller runs from the notification area as a portable app.
+
+On first launch, Awake Controller adds itself to your Windows startup list by default. To change that, right-click its tray icon and open **Settings**.
 
 ## Default controls
 
@@ -19,13 +25,7 @@ The default automation enables **Keep computer and screen awake** on AC power an
 
 Manual changes remain in effect until the next AC/battery transition.
 
-## Run
-
-Launch `dist\AwakeController.exe`. The first launch adds the executable to the current user's Windows startup list. This can be disabled from Settings.
-
-PowerToys 0.95 or later is recommended. Awake Controller uses PowerToys' official `PowerToys.DSC.exe` configuration interface and does not implement its own sleep prevention.
-
-### System requirements
+## System requirements
 
 - Windows 10 or Windows 11
 - Microsoft PowerToys with `PowerToys.DSC.exe`
@@ -34,9 +34,9 @@ PowerToys 0.95 or later is recommended. Awake Controller uses PowerToys' officia
 
 The executable is compiled as AnyCPU managed code. On Intel/AMD 64-bit Windows it runs as a native 64-bit .NET Framework process; on ARM64 Windows it uses the compatible framework/runtime available on the system.
 
-## Build
+## Build from source
 
-Run `build.ps1` from Windows PowerShell. The build uses the .NET Framework C# compiler included with Windows and produces a portable executable in `dist`.
+From the repository folder, run `.\build.ps1` in Windows PowerShell. The build uses the Windows .NET Framework C# compiler. Launch the resulting `dist\AwakeController.exe`.
 
 The icon source is `assets\awake-controller-icon.png`; `scripts\make-icon.ps1` generates the multi-size Windows `.ico` file during each build.
 
@@ -55,7 +55,7 @@ awake-controller/
 
 ## Build artifacts
 
-The `dist` folder is intentionally ignored. GitHub Actions rebuilds the portable executable on Windows and makes it available as a workflow artifact.
+Git ignores the generated `dist` folder. GitHub Actions builds the portable executable and smoke-tests it on x64 and ARM64. Version tags publish it as a release asset after both checks pass.
 
 ## Files created at runtime
 
