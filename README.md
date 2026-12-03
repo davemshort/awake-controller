@@ -10,6 +10,8 @@ A lightweight Windows tray companion that adds global keyboard shortcuts and AC/
 
 On first launch, Awake Controller adds itself to your Windows startup list by default. To change that, right-click its tray icon and open **Settings**.
 
+![Awake Controller settings showing AC and battery rules, startup and notification options, and global shortcuts](assets/settings-screenshot.png)
+
 ## Default controls
 
 - `Ctrl+Alt+A`: toggle Awake
