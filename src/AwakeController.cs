@@ -25,6 +25,18 @@ namespace AwakeController
         [STAThread]
         private static void Main(string[] args)
         {
+            if (args.Length == 1 && args[0] == "--smoke-test")
+            {
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                using (SettingsForm form = new SettingsForm(new ControllerSettings()))
+                {
+                    form.Shown += delegate { form.BeginInvoke(new Action(form.Close)); };
+                    Application.Run(form);
+                }
+                return;
+            }
+
             if (args.Length > 0 && string.Equals(args[0], "--preview-settings", StringComparison.OrdinalIgnoreCase))
             {
                 Application.EnableVisualStyles();
